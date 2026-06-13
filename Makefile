@@ -39,11 +39,11 @@ rebase:
 	git rebase --empty=drop --interactive $(PARAMS);
 
 test:
-	@conda env remove -y -n test311 2>/dev/null || true;
-	conda create -y -n test311 python=3.11;
-	conda run -n test311 pip install -e .;
+	conda env remove -y -n test311 >/dev/null || true;
+	conda create --yes -n test311 python=3.11 >/dev/null;
+	conda run -n test311 pip install -e . >/dev/null;
 	conda run -n test311 python run_tests.py;
-	conda run -n test311 pip install mypy;
+	conda run -n test311 pip install mypy >/dev/null;
 	conda run -n test311 python -m mypy -p tomlhold;
 
 toml_sorted_pyproject: works
