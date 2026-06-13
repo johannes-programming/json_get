@@ -42,7 +42,7 @@ test:
 	@conda env remove -y -n test311 2>/dev/null || true;
 	conda create -y -n test311 python=3.11;
 	conda run -n test311 pip install -e .;
-	conda run -n test311 python -c 'import tomlhold.tests; tomlhold.tests.test()';
+	conda run -n test311 python run_tests.py;
 	conda run -n test311 pip install mypy;
 	conda run -n test311 python -m mypy -p tomlhold;
 
